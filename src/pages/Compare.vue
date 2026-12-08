@@ -42,7 +42,7 @@ const groups = computed(() => {
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[4]" hint="选择两份已保存的演算，核对参数、指标、发现和输入记录的变化。" />
+    <SectionHead :title="meta.modules[5]" hint="选择两份已保存的演算，核对参数、指标、发现和输入记录的变化。" />
     <section v-if="!baseline || !candidate" class="empty">
       至少保存两份演算才能对照。<RouterLink class="app-link" to="/workbench">返回{{ meta.modules[2] }}</RouterLink>
     </section>

@@ -1,6 +1,11 @@
 export type InputValue = string | number
 export type Field = { key: string; label: string; type: 'number' | 'text' | 'select'; unit?: string; min?: number; max?: number; step?: number; options?: string[] }
-export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string }
+export type Item = { id: string; name: string; group: string; values: Record<string, InputValue>; note: string; block?: string }
+export type Block = { id: string; name: string; longEdge: number; shortEdge: number; pairs: number; note: string }
+export type Allocation = { id: string; blockId: string; batch: string; pairs: number; tested: number; flipped: boolean }
+export type QueuedRequest = { id: string; blockId: string; batch: string; pairs: number; flipped: boolean; at: string; reason: string }
+export type Supplement = { batch: string; at: string; done: boolean; doneAt?: string }
+export type BatchPlan = { batch: string; target: number; deadline: string }
 export type Scenario = { name: string; description: string; values: Record<string, InputValue> }
 export type Tone = 'good' | 'warn' | 'neutral'
 export type Finding = { id: string; title: string; detail: string; value: string; tone: Tone }
@@ -14,6 +19,17 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; groups?: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type State = {
+  items: Item[]
+  runs: Snapshot[]
+  handoffs: Handoff[]
+  role: Role
+  blocks: Block[]
+  allocations: Allocation[]
+  queue: QueuedRequest[]
+  supplements: Supplement[]
+  invalidBatches: string[]
+  plans: BatchPlan[]
+}

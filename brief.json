@@ -7,12 +7,14 @@
     "工作台",
     "纸样成对试折",
     "折向与离散度",
+    "取样安排",
     "裁纸交接",
     "演算对照"
   ],
   "entities": [
     "纸批",
     "成对试折条",
+    "取样料块",
     "裁切推荐折线"
   ],
   "playbook": [
@@ -34,7 +36,7 @@
   "action": "判读推荐折向",
   "handoff": "签发试折工单",
   "trialIndex": 1,
-  "trialNeedle": "1 批可给折向，2 批需复核",
+  "trialNeedle": "1 批可给折向，2 批需复核，3 批待取样安排",
   "number": "97",
   "slug": "xuzhe-97-paper-grain-fold",
   "direction": "书艺纸样丝缕判读",
